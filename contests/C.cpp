@@ -2,47 +2,15 @@
 
 using namespace std;
 
-#define debug1(x) cout << #x << " = " << x << "\n";
-#define debug2(x,y) cout << #x << " = " << x << " " << #y << " = " << y << "\n";
-#define vdebug(a) cout << #a << " = "; for(auto x: a) cout << x << " "; cout << "\n";
-#define int long long
-#define FIO ios_base::sync_with_stdio(false); cin.tie(0); cout.tie(0);
-#define all(v) v.begin(),v.end()
-// const int MOD=998244353;
-
-template<typename T> bool uin(T &a, T b) {return a>b?(a=b,true):false;}
-template<typename T> bool uax(T &a, T b) {return a<b?(a=b,true):false;}
-
-const int MOD=1e7+7;
-const int N=1e6+5;
-vector<int> PF[N];
-
-void sieve(int x){
-    vector<bool> ans(x+1,true);
-    ans[0]=0;ans[1]=0;
-    for(int i=2;i*i<=x;i++)
-        if(ans[i])
-            for(int j=i ; j<=x ; j+=i){
-                PF[j].push_back(i);
-                ans[j]=0;
-            }
-}
-
-void solve(int n){
-
-}
-
-signed main(){
-    FIO;
-    // freopen("censor.in", "r", stdin);
-    // freopen("censor.out", "w", stdout);
-    sieve(1000001);
-    // for(int i=0 ; i<10 ; i++){
-        vdebug(PF[120])
-    // }
-    while(true){
-        int x; cin >> x;
-        if(x==0) break;
-        solve(x);
-    }
+int main(){
+  ios_base::sync_with_stdio(0);
+  cin.tie(0); cout.tie(0);
+  
+  int tc; cin >> tc;
+  while(tc--){
+    long long n; cin >> n;
+    if(n == 1) cout<< "1\n";
+    else if(n == 2) cout<< "4\n";
+    else cout<< (n*n+1)/2 <<"\n";
+  }
 }
