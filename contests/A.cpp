@@ -2,34 +2,33 @@
 
 using namespace std;
 
-const int MOD = 998244353;
+vector<long long> a,b;
+vector<vector<long long>> dp;
+int n;
 
-void add_self(long long &a, long long b){
-    a+=b;
-    if(a>=MOD) a-=MOD;
+long long f(int sign, int pos){
+    if(pos == n) return 0;
+    if(dp[sign][pos] != 1e18) return dp[sign][pos];
+    long long take = (sign==0?1:-1) * (a[pos]-b[pos]) + f(sign, pos+1);
+    long long no_take = f(sign^1, pos+1);
+    if(sign==0) return dp[sign][pos]=max(take,no_take);
+    else return dp[sign][pos]=min(take,no_take);
 }
 
 int main(){
     ios_base::sync_with_stdio(0);
     cin.tie(0); cout.tie(0);
 
-    int n; cin >> n;
-    vector<pair<int,int>> a;
-    for(int i=0 ; i<n ; i++){
-        int x,y; cin >> x >> y;
-        a.emplace_back(x,y);
-    }    
-    sort(a.begin() , a.end());
-
-    long long cur=0 , ans=0;
-    int i=0;
-    while(i<n){
-        auto &[x,y] = a[i];
-        add_self(ans, x-cur);
-        cur=x;
-        if(y == 1) i=0 , cur=0;
-        else i++;
-        y^=1;
+    int tc; cin >> tc;
+    while(tc--){
+        cin >> n;
+        a.assign(n,0); b.assign(n,0);
+        for(auto &x : a) cin >> x;
+        for(auto &x : b) cin >> x;
+        dp.assign(2,vector<long long>(n,1e18));
+        long long ans=f(0,0);
+        if(ans == 0) cout<< "Draw\n";
+        else if(ans > 0) cout<< "Sunny\n";
+        else cout<< "Aubrey\n";
     }
-    cout<< (ans+1)%MOD <<"\n";
 }
