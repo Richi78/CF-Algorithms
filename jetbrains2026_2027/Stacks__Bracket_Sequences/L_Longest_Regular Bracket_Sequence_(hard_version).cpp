@@ -10,16 +10,21 @@ int main(){
   string s; cin >> s;
   int open=1;
   vector<int> freq(n+1) , a(n);
-  stack<int> st;
+  stack<pair<char,int>> st;
   for(int i=0 ; i<n ; i++){
     char c=s[i];
-    if(c == '(' || c=='[' || c=='{') freq[open]++ , a[i]=open , st.push(open++); 
+    if(c == '(' || c=='[' || c=='{') freq[open]++ , a[i]=open , st.push(make_pair(c,open++)); 
     else if(!st.empty()){
-      //TODO
-      freq[st.top()]++ , a[i]=st.top() , st.pop();
+      if(c == ')' && st.top().first=='(') freq[st.top().second]++ , a[i]=st.top().second , st.pop();
+      else if(c == ']' && st.top().first=='[') freq[st.top().second]++ , a[i]=st.top().second , st.pop();
+      else if(c == '}' && st.top().first=='{') freq[st.top().second]++ , a[i]=st.top().second , st.pop();
+      else{
+        while(!st.empty()) st.pop();
+      }
     } 
   }
   int mx=0 , cur=0;
+  // for(auto x : a) cout<< x <<" "; cout<<"\n";
   for(int i=0 ; i<n ; i++){
     if(freq[a[i]]!=2){
       cur=0;
